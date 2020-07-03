@@ -22,7 +22,7 @@ mvn openmrs-sdk:help
 ```
 <br/>
 
-> Update Maven global settings file located in `````~/.m2/settings.xml````` by adding another server tag containing your GitHub username as the username and an access token as a password (access tokens can be generated [here](https://github.com/settings/tokens))
+> Update the Maven global settings file located in `````~/.m2/settings.xml````` by adding the server tag below. Replace ```#{github_username}``` with your github username and ```#{PersonalAccessToken}``` with your access token (access tokens can be generated [here](https://github.com/settings/tokens)).
 
 ``` shell script
 <server> 
@@ -64,8 +64,7 @@ docker-compose logs -f
 
 <br/>
 
-> Log in using username: ```admin```, password ```Admin123``` & choosing Outpatient Clinic as location
-
+> Log in using with the  following credentials: Username: ```admin``` Password:```Admin123```. Choose Outpatient Clinic as location
 
 ## Postman URLs
 
