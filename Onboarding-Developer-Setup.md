@@ -1,0 +1,83 @@
+## Building and running the distro for the first time:
+
+> Make sure you have the prerequisites listed in our [README.md](https://github.com/Open-GP/opengp-distro/blob/master/README.md#developer-setup) then:
+
+#### 1. Build the distro
+
+> Clone opengp-distro
+
+``` shell script
+git@github.com:Open-GP/opengp-distro.git
+```
+<br/>
+
+> Add bin directory to the PATH (in ```.zshrc``` or ```.bash_profile```)
+
+<br/>
+
+> Check openMRS SDK works
+
+``` shell script
+mvn openmrs-sdk:help
+```
+<br/>
+
+> Update Maven global settings file located in `````~/.m2/settings.xml````` by adding another server tag containing your GitHub username as the username and an access token as a password (access tokens can be generated [here](https://github.com/settings/tokens))
+
+<br/>
+
+> Download the modules required by the distro from inside the opengp-distro dir:
+``` shell script
+mvn openmrs-sdk:build-distro -Ddir=docker
+```
+<br/>
+
+> Build the docker image from inside opengp-distro/docker:
+``` shell script
+docker build web -t opengp:local
+```
+<br/>
+
+#### 2. Run the distro
+
+> Run the docker instances containing the image for the distro:
+``` shell script
+docker-compose up -d
+```
+<br/>
+
+> Check the logs to see the database setup and migrations
+``` shell script
+docker-compose logs -f
+```
+<br/>
+
+> Visit ```localhost:8080/openmrs```
+
+<br/>
+
+> Log in using username: ```admin```, password ```Admin123``` & choosing Outpatient Clinic as location
+
+
+## Postman URLs
+
+#### GET requests
+
+> Get patient using 10 digit NHS ID
+``` shell script
+http://localhost:8080/openmrs/ms/gpconnect/gpconnectServlet/Patient?identifier=https://fhir.nhs.uk/Id/nhs-number|${NHSID} 
+```
+<br/>
+
+> Get patient using patient ID
+``` shell script
+http://localhost:8080/openmrs/ms/gpconnect/gpconnectServlet/Patient/${ID} 
+```
+<br/>
+
+#### POST requests
+
+> Register new patient
+``` shell script
+http://localhost:8080/openmrs/ms/gpconnect/gpconnectServlet/Patient/$gpc.registerpatient
+```
