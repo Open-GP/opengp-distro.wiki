@@ -1,21 +1,21 @@
 ## Building and running the distro for the first time:
 
-> Make sure you have the prerequisites listed in our [README.md](https://github.com/Open-GP/opengp-distro/blob/master/README.md#developer-setup) then:
+> Make sure you have the prerequisites listed in the [README.md](https://github.com/Open-GP/opengp-distro/blob/master/README.md#developer-setup) then:
 
 #### 1. Build the distro
 
 > Clone opengp-distro
 
 ``` shell script
-git@github.com:Open-GP/opengp-distro.git
+git clone git@github.com:Open-GP/opengp-distro.git
 ```
 <br/>
 
-> Add bin directory to the PATH (in ```.zshrc``` or ```.bash_profile```)
+> Extract the Apache Maven archive from your installation of maven, and add the bin directory to the PATH (in the ```.zshrc``` or ```.bash_profile```)
 
 <br/>
 
-> Check openMRS SDK works
+> Check to see if the openMRS SDK works
 
 ``` shell script
 mvn openmrs-sdk:help
@@ -23,6 +23,14 @@ mvn openmrs-sdk:help
 <br/>
 
 > Update Maven global settings file located in `````~/.m2/settings.xml````` by adding another server tag containing your GitHub username as the username and an access token as a password (access tokens can be generated [here](https://github.com/settings/tokens))
+
+``` shell script
+<server> 
+    <id>github</id> 
+    <username>#{github_username}</username> 
+    <password>#{PersonalAccessToken}</password> 
+</server>
+```
 
 <br/>
 
@@ -63,13 +71,13 @@ docker-compose logs -f
 
 #### GET requests
 
-> Get patient using 10 digit NHS ID
+> Get a patient using a 10 digit NHS ID
 ``` shell script
 http://localhost:8080/openmrs/ms/gpconnect/gpconnectServlet/Patient?identifier=https://fhir.nhs.uk/Id/nhs-number|${NHSID} 
 ```
 <br/>
 
-> Get patient using patient ID
+> Get a patient using a patient ID
 ``` shell script
 http://localhost:8080/openmrs/ms/gpconnect/gpconnectServlet/Patient/${ID} 
 ```
@@ -77,7 +85,7 @@ http://localhost:8080/openmrs/ms/gpconnect/gpconnectServlet/Patient/${ID}
 
 #### POST requests
 
-> Register new patient
+> Register a new patient
 ``` shell script
 http://localhost:8080/openmrs/ms/gpconnect/gpconnectServlet/Patient/$gpc.registerpatient
 ```
