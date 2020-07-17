@@ -66,7 +66,7 @@ docker-compose logs -f
 
 > Log in using with the  following credentials: Username: ```admin``` Password:```Admin123```. Choose Outpatient Clinic as location
 
-## Postman URLs
+## Postman URL examples
 
 #### GET requests
 
