@@ -2,6 +2,8 @@
 
 > Make sure you have the prerequisites listed in the [README.md](https://github.com/Open-GP/opengp-distro/blob/master/README.md#developer-setup) then:
 
+<br/>
+
 #### 1. Build the distro
 
 > Clone opengp-distro
@@ -64,7 +66,19 @@ docker-compose logs -f
 
 <br/>
 
-> Log in using with the  following credentials: Username: ```admin``` Password:```Admin123```. Choose Outpatient Clinic as location
+> Log in with the required credentials and choose Outpatient Clinic as your location.
+
+<br/>
+
+#### 3. Deploy the distro
+
+> Increase the `version` number in openmrs-distro.properties file
+
+> Commit the changes with a description of the new functionality being added
+
+> Push the changes
+
+> Visit the new deployed page at `http://demo.opengp.org/openmrs/login.htm` - it may take time for the new instance to be available (~10 mins).
 
 ## Postman URL examples
 
